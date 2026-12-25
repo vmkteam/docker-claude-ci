@@ -48,14 +48,8 @@ RUN npm install -g --allow-scripts=@anthropic-ai/claude-code,@opencode/cli \
 
 # The container is the sandbox and runs as root. Claude Code refuses
 # --permission-mode bypassPermissions (reviewctl always passes it) as root
-# unless IS_SANDBOX=1. No CLI updates itself, Claude Code sends no telemetry and
-# uses the system ripgrep, as its docs ask on musl.
+# unless IS_SANDBOX=1; opencode would otherwise self-update on startup.
 ENV IS_SANDBOX=1 \
-    USE_BUILTIN_RIPGREP=0 \
-    DISABLE_AUTOUPDATER=1 \
-    DISABLE_TELEMETRY=1 \
-    DISABLE_ERROR_REPORTING=1 \
-    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
     OPENCODE_DISABLE_AUTOUPDATE=1
 
 # Claude Code settings, as the machine's managed policy: reviewctl runs Claude
@@ -82,6 +76,13 @@ RUN mkdir -p /etc/claude-code && cat > /etc/claude-code/managed-settings.json <<
   "syncClaudeAiPlugins": false,
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true
+  },
+  "env": {
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "USE_BUILTIN_RIPGREP": "0"
   }
 }
 EOF

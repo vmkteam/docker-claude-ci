@@ -26,14 +26,14 @@ it refuses an opencode older than its minimum, so bump them together.
 ## Claude Code settings
 
 `/etc/claude-code/managed-settings.json`: Russian `language`, `Concise` output style, no
-commit/PR attribution, the `gopls-lsp` plugin on, no claude.ai plugin sync, and `deny`
-rules for `.env` reads, `sudo`/`su`/`ssh`, `git push` and `git commit` (deny rules apply
-even with `--permission-mode bypassPermissions`).
+commit/PR attribution, auto-updater and telemetry off, system ripgrep
+(`USE_BUILTIN_RIPGREP=0`, required on musl), the `gopls-lsp` plugin on, no claude.ai
+plugin sync, and `deny` rules for `.env` reads, `sudo`/`su`/`ssh`, `git push` and
+`git commit` (deny rules apply even with `--permission-mode bypassPermissions`).
 
 It is the managed policy and not `/root/.claude/settings.json`, because reviewctl runs
 Claude Code isolated (`--setting-sources=`): user and project settings are not read, the
-policy always is. For the same reason the switches are environment variables of the image:
-auto-updater and telemetry off, system ripgrep (`USE_BUILTIN_RIPGREP=0`, required on musl).
+policy always is.
 
 ## Sandboxing
 
